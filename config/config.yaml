@@ -1,0 +1,7 @@
+seed: 42
+window: {start: "2015-01-01", end: "2026-11-30"}
+its: {intervention: "2023-01", primary_end: "2026-09", pre_start: "2015-01", newey_west_lags: 12}
+fetch: {tool: hype_llm_ortho, rate_sleep: 0.125, efetch_batch: 200, max_per_query: 9999, tolerance: 0.005}
+min_abstract_words: 100
+topics: {embedding_model: sentence-transformers/all-MiniLM-L6-v2, batch: 256, umap_neighbors: 15, umap_components: 5, min_cluster_size: 150, min_samples: 10, robust_min_cluster_size: 300}
+validation: {n_occurrences: 400, kappa_target: 0.70, top_words: 20}

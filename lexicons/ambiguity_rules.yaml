@@ -1,0 +1,17 @@
+# Pre-specified before any data were retrieved. Do not tune on outcomes.
+window_tokens: 6
+rules:
+  significant:
+    non_promotional_if_within_6_tokens: [p, statistic*, difference*, association*, correlat*, odds, ratio, ci, statistically]
+    default: promotional
+  systematic:
+    non_promotional_if_next: [review, search, literature, reviews, searches]
+  quality:
+    non_promotional_if_next_phrase: ["of life"]
+    non_promotional_if_prev_in_and_next_in: {prev: [high, low, moderate, "very low"], next: [evidence, studies, study, trials, trial]}
+  international:
+    non_promotional_if_next: [knee, society, committee, classification, normalized, normalised, consensus, "federation", "association", "organization", "organisation", "standards", "ankle", "hip"]
+  novel:
+    non_promotional_if_next: [coronavirus, "sars-cov-2"]
+  top:
+    non_promotional_unless_next_hyphen: [tier, quality]
